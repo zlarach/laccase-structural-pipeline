@@ -1,0 +1,7 @@
+results/
+*.pdbqt
+*.xtc
+*.trr
+*.edr
+*.cpt
+__pycache__/

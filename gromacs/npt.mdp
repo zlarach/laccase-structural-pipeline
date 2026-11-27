@@ -1,0 +1,35 @@
+; NPT equilibration, 100 ps, protein restrained
+integrator      = md
+dt              = 0.002
+nsteps          = 50000         ; 100 ps
+define          = -DPOSRES
+
+continuation    = yes
+constraint-algorithm = lincs
+constraints     = h-bonds
+
+cutoff-scheme   = Verlet
+nstlist         = 20
+rcoulomb        = 1.0
+rvdw            = 1.0
+coulombtype     = PME
+DispCorr        = EnerPres
+
+tcoupl          = V-rescale
+tc-grps         = Protein Non-Protein
+tau-t           = 0.1     0.1
+ref-t           = 300     300
+
+pcoupl          = C-rescale
+pcoupltype      = isotropic
+tau-p           = 2.0
+ref-p           = 1.0
+compressibility = 4.5e-5
+refcoord-scaling = com
+
+pbc             = xyz
+gen-vel         = no
+
+nstxout-compressed = 5000
+nstenergy       = 5000
+nstlog          = 5000

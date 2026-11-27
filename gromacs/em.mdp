@@ -1,0 +1,12 @@
+; Energy minimisation - steepest descent
+integrator      = steep
+emtol           = 1000.0        ; kJ mol^-1 nm^-1
+emstep          = 0.01
+nsteps          = 50000
+
+cutoff-scheme   = Verlet
+nstlist         = 10
+coulombtype     = PME
+rcoulomb        = 1.0
+rvdw            = 1.0
+pbc             = xyz

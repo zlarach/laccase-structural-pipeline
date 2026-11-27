@@ -1,0 +1,37 @@
+; Production MD, 100 ns
+integrator      = md
+dt              = 0.002
+nsteps          = 50000000      ; 100 ns
+
+continuation    = yes
+constraint-algorithm = lincs
+constraints     = h-bonds
+lincs-iter      = 1
+lincs-order     = 4
+
+cutoff-scheme   = Verlet
+nstlist         = 20
+rcoulomb        = 1.0
+rvdw            = 1.0
+coulombtype     = PME
+pme-order       = 4
+fourierspacing  = 0.12
+DispCorr        = EnerPres
+
+tcoupl          = V-rescale
+tc-grps         = Protein Non-Protein
+tau-t           = 0.1     0.1
+ref-t           = 300     300
+
+pcoupl          = Parrinello-Rahman
+pcoupltype      = isotropic
+tau-p           = 2.0
+ref-p           = 1.0
+compressibility = 4.5e-5
+
+pbc             = xyz
+gen-vel         = no
+
+nstxout-compressed = 25000      ; 50 ps
+nstenergy       = 25000
+nstlog          = 25000

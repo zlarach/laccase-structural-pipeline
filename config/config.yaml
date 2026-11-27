@@ -1,0 +1,77 @@
+# =============================================================================
+# Laccase structural pipeline - sequence, structure, docking, mutant design
+# =============================================================================
+outdir: results
+seed: 42
+
+# ---------------------------------------------------------------- sequences
+uniprot:
+  # Reviewed laccases (EC 1.10.3.2). Fungal laccases are the biotechnologically
+  # relevant group; the bacterial/plant ones are kept as an outgroup.
+  query: '(ec:1.10.3.2) AND (reviewed:true)'
+  fields: [accession, id, protein_name, organism_name, length, sequence, ec, cc_cofactor]
+  max_results: 400
+  min_length: 400
+  max_length: 700
+
+# ---------------------------------------------------------------- structures
+reference:
+  pdb_id: "1GYC"                 # T. versicolor laccase, 1.90 A, full copper complement
+  chain: "A"
+  uniprot: "Q12718"              # LCC2, Trametes versicolor
+  citation: "Piontek, Antorini & Choinowski, J Biol Chem 277:37663 (2002)"
+
+comparators:                      # other laccase structures for the structural comparison
+  - {pdb_id: "1KYA", chain: "A", note: "T. versicolor laccase with 2,5-xylidine"}
+  - {pdb_id: "1V10", chain: "A", note: "related fungal laccase"}
+
+alphafold:
+  # Models are fetched for sequences without an experimental structure
+  accessions: []                  # leave empty to use the top hits from the tree
+
+# ------------------------------------------------------------- copper sites
+copper:
+  # Sites are detected from the coordinates, never hardcoded: every CU atom is
+  # found and its protein ligands listed within the cutoff, then classified.
+  coordination_cutoff: 2.8        # Angstrom, Cu-N/S/O bond
+  # Classification rules (fungal laccase canonical architecture):
+  #   T1  = 2 His + 1 Cys (+ non-coordinating axial residue, Phe/Leu in fungi)
+  #   T2  = 2 His, isolated
+  #   T3  = 3 His each, the pair bridged by a hydroxide
+  cluster_distance: 5.0           # Cu-Cu distance defining the trinuclear cluster
+
+# ----------------------------------------------------------- binding pocket
+pocket:
+  anchor: T1                      # the substrate-oxidation site in laccases
+  radius: 12.0                    # Angstrom around the T1 copper
+  min_relative_sasa: 0.05         # keep residues with some solvent exposure
+  exclude_copper_ligands: true    # never propose mutations at the metal ligands
+
+# ------------------------------------------------------------ mutant design
+mutants:
+  max_positions: 8
+  # Only positions that are already variable across the family are candidates:
+  # nature has shown these tolerate substitution.
+  max_conservation: 0.80          # fraction of the family sharing the modal residue
+  substitutions_per_position: 3
+  strategy: family                # draw substitutions from residues seen at that
+                                  # alignment column in other laccases
+  # Mutations are proposed as sequences to fold (ColabFold/AlphaFold) and as a
+  # GROMACS setup - no empirical ddG predictor is used, see README.
+
+# ----------------------------------------------------------------- docking
+docking:
+  substrates: data/substrates.smi
+  box_padding: 9.0
+  exhaustiveness: 16
+  n_poses: 9
+  strip_copper: false             # keep Cu for geometry; see README caveat on scoring
+
+# ----------------------------------------------------- molecular dynamics
+md:
+  forcefield: amber99sb-ildn
+  water: tip3p
+  box_type: dodecahedron
+  box_distance: 1.2               # nm
+  salt_concentration: 0.15        # M NaCl
+  production_ns: 100

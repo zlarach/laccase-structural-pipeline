@@ -1,0 +1,35 @@
+; NVT equilibration, 100 ps, protein restrained
+integrator      = md
+dt              = 0.002
+nsteps          = 50000         ; 100 ps
+define          = -DPOSRES
+
+continuation    = no
+constraint-algorithm = lincs
+constraints     = h-bonds
+lincs-iter      = 1
+lincs-order     = 4
+
+cutoff-scheme   = Verlet
+nstlist         = 20
+rcoulomb        = 1.0
+rvdw            = 1.0
+coulombtype     = PME
+pme-order       = 4
+fourierspacing  = 0.12
+DispCorr        = EnerPres
+
+tcoupl          = V-rescale
+tc-grps         = Protein Non-Protein
+tau-t           = 0.1     0.1
+ref-t           = 300     300
+pcoupl          = no
+
+pbc             = xyz
+gen-vel         = yes
+gen-temp        = 300
+gen-seed        = -1
+
+nstxout-compressed = 5000
+nstenergy       = 5000
+nstlog          = 5000

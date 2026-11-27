@@ -1,0 +1,28 @@
+smiles	name	formula	role
+CCn1c(=NN=c2sc3cc(S(=O)(=O)O)ccc3n2CC)sc2cc(S(=O)(=O)O)ccc21	ABTS	C18H18N4O6S4	assay substrate
+COc1ccccc1O	guaiacol	C7H8O2	assay substrate
+COc1cccc(OC)c1O	2,6-dimethoxyphenol	C8H10O3	assay substrate
+COc1cc(/C=N/N=C/c2cc(OC)c(O)c(OC)c2)cc(OC)c1O	syringaldazine	C18H20N2O6	assay substrate
+Oc1ccccc1O	catechol	C6H6O2	phenolic substrate
+Oc1ccc(O)cc1	hydroquinone	C6H6O2	phenolic substrate
+COc1ccc(CO)cc1OC	veratryl_alcohol	C9H12O3	lignin model
+COc1cc(C=O)ccc1O	vanillin	C8H8O3	lignin model
+COc1cc(/C=C/C(=O)O)ccc1O	ferulic_acid	C10H10O4	lignin model
+COc1cc(/C=C/C(=O)O)cc(OC)c1O	sinapic_acid	C11H12O5	lignin model
+COc1cc(C(C)=O)cc(OC)c1O	acetosyringone	C10H12O4	natural mediator
+O=C(O)/C=C/c1ccc(O)cc1	p_coumaric_acid	C9H8O3	lignin model
+On1nnc2ccccc21	HBT	C6H5N3O	synthetic mediator
+CC1(C)CCCC(C)(C)N1[O]	TEMPO	C9H18NO	synthetic mediator
+O=C1NC(=O)C(=NO)C(=O)N1	violuric_acid	C4H3N3O4	synthetic mediator
+CC(C)(c1ccc(O)cc1)c1ccc(O)cc1	bisphenol_A	C15H16O2	endocrine disruptor
+CCCCCCCCCc1ccc(O)cc1	nonylphenol	C15H24O	endocrine disruptor
+Oc1cc(Cl)ccc1Oc1ccc(Cl)cc1Cl	triclosan	C12H7Cl3O2	antimicrobial pollutant
+Oc1ccc(Cl)cc1Cl	2,4-dichlorophenol	C6H4Cl2O	chlorophenol pollutant
+Oc1c(Cl)c(Cl)c(Cl)c(Cl)c1Cl	pentachlorophenol	C6HCl5O	chlorophenol pollutant
+C[C@]12CC[C@@H]3c4ccc(O)cc4CC[C@H]3[C@@H]1CC[C@@H]2O	17beta_estradiol	C18H24O2	endocrine disruptor
+O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl	diclofenac	C14H11Cl2NO2	pharmaceutical pollutant
+Cc1cc(NS(=O)(=O)c2ccc(N)cc2)no1	sulfamethoxazole	C10H11N3O3S	pharmaceutical pollutant
+NC(=O)N1c2ccccc2C=Cc2ccccc21	carbamazepine	C15H12N2O	pharmaceutical pollutant
+c1ccc2cc3ccccc3cc2c1	anthracene	C14H10	PAH
+c1cc2ccc3cccc4ccc(c1)c2c34	pyrene	C16H10	PAH
+c1ccc2c(c1)cc1ccc3cccc4ccc2c1c34	benzo_a_pyrene	C20H12	PAH

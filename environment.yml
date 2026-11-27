@@ -1,0 +1,16 @@
+name: laccase-pipeline
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.11
+  - biopython>=1.83
+  - rdkit>=2024.03
+  - numpy
+  - pandas
+  - scipy
+  - matplotlib
+  - pyyaml
+  - requests
+  - mafft              # falls back to a built-in aligner if absent
+  - openbabel
+  - vina
+  # - gromacs          # install separately; usually site-specific on HPC
